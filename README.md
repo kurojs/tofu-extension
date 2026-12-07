@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" alt="Tofu Extension icon" width="128" />
+
 <h1> Tofu Extension </h1>
 <p><b>A Vicinae &amp; Raycast extension for Tofu — Japanese dictionary, translation, TTS, and Anki</b></p>
 
@@ -54,7 +56,7 @@ Search, translation, furigana and stroke-order images are handled by the **Tofu 
 **Vicinae** (Linux)
 
 ```bash
-yay -S vicinae-tofu
+yay -S vicinae-takoba
 ```
 
 <sup>or build from source — see [Development](#development)</sup>
@@ -62,8 +64,8 @@ yay -S vicinae-tofu
 **Raycast** (macOS / Windows)
 
 ```bash
-git clone https://github.com/kurojs/Takoba.git
-cd Takoba
+git clone https://github.com/kurojs/tofu-extension.git
+cd tofu-extension
 npm install
 npm run build:raycast
 npx ray develop
@@ -110,8 +112,8 @@ Search a word, kanji, or phrase — results are grouped as Translation → Words
 ## Development
 
 ```bash
-git clone https://github.com/kurojs/Takoba.git
-cd Takoba
+git clone https://github.com/kurojs/tofu-extension.git
+cd tofu-extension
 npm install
 npm run build          # Vicinae → ~/.local/share/vicinae/extensions/tofu/
 npm run build:raycast  # Raycast → npx ray develop
