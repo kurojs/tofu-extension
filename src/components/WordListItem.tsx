@@ -8,7 +8,7 @@ import {
   showToast,
   Toast,
 } from "../lib/api-shim";
-import { JotobaWord, JotobaSentence, Lang, Preferences } from "../types";
+import { TofuWord, TofuSentence, Lang, Preferences } from "../types";
 import { t } from "../i18n";
 import {
   formatWordTitle,
@@ -20,7 +20,6 @@ import {
 import { generateSoundTags } from "../api/anki";
 import { addNote } from "../utils/anki-ui";
 import { playJapanesePodAudio } from "../api/japaneseAudio";
-import { openUrl } from "../utils/open";
 
 export default function WordListItem({
   word,
@@ -29,35 +28,31 @@ export default function WordListItem({
   searchText,
   onRequestAI,
   initialSentences,
-  initialTranslatedGlosses,
 }: {
-  word: JotobaWord;
+  word: TofuWord;
   lang: Lang;
   preferences: Preferences;
   searchText: string;
   onRequestAI: (query: string) => void;
-  initialSentences?: JotobaSentence[];
-  initialTranslatedGlosses?: string[];
+  initialSentences?: TofuSentence[];
 }) {
   const sense = getBestSense(word, lang);
-  const displayGlosses = (initialTranslatedGlosses && initialTranslatedGlosses.length > 0) ? initialTranslatedGlosses : sense.glosses;
   const title = formatWordTitle(word);
-  const subtitle = displayGlosses[0];
-  const displaySense = { ...sense, glosses: displayGlosses };
+  const subtitle = sense.glosses[0];
   const sentences = initialSentences || [];
-  const detailMd = buildWordFullDetailMarkdown(word, displaySense, sentences, lang);
+  const detailMd = buildWordFullDetailMarkdown(word, sense, sentences, lang);
 
   const pitchStr = word.pitch && word.pitch.length > 0
     ? `${t("pitch", lang)}: ${formatPitch(word.pitch)}`
     : undefined;
 
-  const ankiBack = formatAnkiBack("takoba", {
+  const ankiBack = formatAnkiBack({
     wordTitle: title,
     reading: word.reading.kana,
-    definitions: displaySense.glosses.join("; "),
+    definitions: sense.glosses.join("; "),
     pitch: pitchStr,
     sentences,
-    pos: displaySense.pos,
+    pos: sense.pos,
     lang,
   });
 
@@ -148,14 +143,6 @@ export default function WordListItem({
               }}
             />
           </ActionPanel.Section>
-          <Action
-            title={t("openOnJotoba", lang)}
-            icon={Icon.Globe}
-            onAction={() => {
-              const q = word.reading.kanji || word.reading.kana;
-              openUrl(`https://jotoba.de/search/${encodeURIComponent(q)}`);
-            }}
-          />
         </ActionPanel>
       }
     />

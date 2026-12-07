@@ -8,7 +8,7 @@ import {
   showToast,
   Toast,
 } from "../lib/api-shim";
-import { JotobaKanji, Lang, Preferences } from "../types";
+import { TofuKanji, Lang, Preferences } from "../types";
 import { t } from "../i18n";
 import { buildKanjiMarkdown, formatKanjiReadings, buildKanjiStrokeUrl, formatAnkiBack } from "../utils/format";
 import { generateSoundTags } from "../api/anki";
@@ -20,28 +20,26 @@ export default function KanjiListItem({
   preferences,
   lang,
   onRequestAI,
-  initialTranslatedMeaning,
 }: {
-  kanji: JotobaKanji;
+  kanji: TofuKanji;
   preferences: Preferences;
   lang: Lang;
   onRequestAI: (query: string) => void;
-  initialTranslatedMeaning?: string;
 }) {
   const title = kanji.literal;
   const subtitle = formatKanjiReadings(kanji.onyomi, kanji.kunyomi);
-  const detailMd = buildKanjiMarkdown(kanji, lang, initialTranslatedMeaning || undefined);
-  const kanjiTranslatedMeanings = initialTranslatedMeaning || kanji.meanings.join(", ");
+  const detailMd = buildKanjiMarkdown(kanji, lang);
+  const kanjiMeanings = kanji.meanings.join(", ");
   const kanjiStrokeImage = buildKanjiStrokeUrl(kanji.literal);
 
-  const ankiBack = formatAnkiBack("takoba", {
+  const ankiBack = formatAnkiBack({
     wordTitle: kanji.literal,
     reading: "",
-    definitions: kanjiTranslatedMeanings,
+    definitions: kanjiMeanings,
     pitch: undefined,
     sentences: [],
     lang,
-    kanjiMeanings: kanjiTranslatedMeanings,
+    kanjiMeanings: kanjiMeanings,
     kanjiOnyomi: kanji.onyomi?.join("・"),
     kanjiKunyomi: kanji.kunyomi?.join("・"),
     kanjiMeta: `JLPT N${kanji.jlpt} · ${t("grade", lang)} ${kanji.grade} · ${kanji.stroke_count} ${t("strokes", lang)}${kanji.frequency ? ` · ${t("freq", lang)}: #${kanji.frequency}` : ""}${kanji.radical ? ` · ${t("radical", lang)}: ${kanji.radical}` : ""}`,
@@ -112,7 +110,7 @@ export default function KanjiListItem({
               icon={Icon.Clipboard}
               shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
               onAction={async () => {
-                await Clipboard.copy(kanjiTranslatedMeanings || kanji.meanings.join(", "));
+                await Clipboard.copy(kanjiMeanings);
                 await showToast({
                   style: Toast.Style.Success,
                   title: t("copied", lang),
@@ -120,11 +118,6 @@ export default function KanjiListItem({
               }}
             />
           </ActionPanel.Section>
-          <Action
-            title={t("openOnJotoba", lang)}
-            icon={Icon.Globe}
-            onAction={() => openUrl(`https://jotoba.de/search/${encodeURIComponent(kanji.literal)}`)}
-          />
         </ActionPanel>
       }
     />

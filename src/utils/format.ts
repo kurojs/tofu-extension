@@ -1,7 +1,8 @@
-import { Lang, JotobaWord, JotobaKanji, JotobaSentence, PitchItem, FormatAnkiOptions } from "../types";
+import { Lang, TofuWord, TofuKanji, TofuSentence, PitchItem, FormatAnkiOptions } from "../types";
 import { t } from "../i18n";
+import { TOFU_API_BASE } from "../api/tofu";
 
-export function formatWordTitle(word: JotobaWord): string {
+export function formatWordTitle(word: TofuWord): string {
   const { reading } = word;
   if (reading.kanji && reading.kanji !== reading.kana) {
     return `${reading.kanji}【${reading.kana}】`;
@@ -10,7 +11,7 @@ export function formatWordTitle(word: JotobaWord): string {
 }
 
 export function getBestSense(
-  word: JotobaWord,
+  word: TofuWord,
   lang: Lang,
 ): { glosses: string[]; language: string; pos?: string } {
   const preferred = word.senses.find((s) => s.language === lang);
@@ -32,7 +33,9 @@ export function formatPitch(pitch: PitchItem[]): string {
 }
 
 export function buildKanjiStrokeUrl(literal: string): string {
-  return `https://jotoba.de/resource/kanji/frames/${encodeURIComponent(literal)}`;
+  // ?v bumps the client cache when the backend stroke renderer changes
+  // (the endpoint is cached for a year). Bump it on renderer changes.
+  return `${TOFU_API_BASE}/kanji/${encodeURIComponent(literal)}/strokes?v=2`;
 }
 
 export function formatKanjiReadings(onyomi?: string[], kunyomi?: string[]): string {
@@ -43,7 +46,7 @@ export function formatKanjiReadings(onyomi?: string[], kunyomi?: string[]): stri
 }
 
 export function buildWordDetailMarkdown(
-  word: JotobaWord,
+  word: TofuWord,
   sense: { glosses: string[]; language: string; pos?: string },
 ): string {
   const lines: string[] = [];
@@ -56,9 +59,9 @@ export function buildWordDetailMarkdown(
 }
 
 export function buildWordFullDetailMarkdown(
-  word: JotobaWord,
+  word: TofuWord,
   sense: { glosses: string[]; language: string; pos?: string },
-  sentences: JotobaSentence[],
+  sentences: TofuSentence[],
   lang: Lang,
 ): string {
   let md = buildWordDetailMarkdown(word, sense);
@@ -90,10 +93,10 @@ export function buildWordFullDetailMarkdown(
   return md;
 }
 
-export function buildKanjiMarkdown(kanji: JotobaKanji, lang: Lang, meaningOverride?: string): string {
+export function buildKanjiMarkdown(kanji: TofuKanji, lang: Lang): string {
   const lines: string[] = [];
   lines.push(`# ${kanji.literal}`);
-  lines.push(`\n${meaningOverride || kanji.meanings.join(", ")}`);
+  lines.push(`\n${kanji.meanings.join(", ")}`);
 
   if (kanji.onyomi && kanji.onyomi.length > 0)
     lines.push(`\n**On:** ${kanji.onyomi.join("・")}`);
@@ -113,7 +116,6 @@ export function buildKanjiMarkdown(kanji: JotobaKanji, lang: Lang, meaningOverri
 }
 
 export function formatAnkiBack(
-  _format: string,
   options: FormatAnkiOptions,
 ): string {
   const html: string[] = [];

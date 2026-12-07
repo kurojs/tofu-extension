@@ -11,17 +11,19 @@ import {
   Icon,
   Color,
 } from "./lib/api-shim";
-import { LANGUAGES, Lang, LANGUAGE_CODE_MAP, Preferences, SearchResults, JotobaSentence } from "./types";
+import { LANGUAGES, Lang, Preferences, SearchResults, TofuSentence } from "./types";
 import { t } from "./i18n";
-import { searchWords, searchKanji, fetchSentences } from "./api/jotoba";
-import { translateViaGoogle, translateText } from "./api/translate";
+import { searchWords, searchKanji, fetchSentences } from "./api/tofu";
+import { translateViaGoogle } from "./api/translate";
+import { localizeWord, localizeSentences } from "./api/localize";
 import { generateSoundTags } from "./api/anki";
 import { convertFurigana } from "./utils/furigana";
-import { getBestSense } from "./utils/format";
 import { addNote } from "./utils/anki-ui";
 import AIExplainView from "./components/AIExplainView";
 import KanjiListItem from "./components/KanjiListItem";
 import WordListItem from "./components/WordListItem";
+
+const WORD_LIMIT = 8;
 
 export default function Command() {
   const preferences = getPreferenceValues<Preferences>();
@@ -71,7 +73,7 @@ export default function Command() {
 
   useEffect(() => {
     if (!debouncedText) {
-        setResults({ words: [], kanji: [], translation: null });
+      setResults({ words: [], kanji: [], translation: null });
       setHasSearched(false);
       return;
     }
@@ -82,62 +84,31 @@ export default function Command() {
       setHasSearched(true);
       setNetworkError(false);
       try {
-        const [words, kanji, translation] = await Promise.all([
+        const [rawWords, kanji, translation] = await Promise.all([
           searchWords(debouncedText, userLang),
           searchKanji(debouncedText, userLang),
           translateViaGoogle(debouncedText, userLang),
         ]);
 
-        const wordLimit = 8;
-        const kanjiLimit = 5;
-        const topWords = words.slice(0, wordLimit);
-        const topKanji = kanji.slice(0, kanjiLimit);
+        // Fill language gaps: kanji meanings already arrive localised, but word
+        // glosses and sentences fall back to English when the dictionary lacks
+        // the user's language. Translate just those fallbacks, in parallel.
+        const words = await Promise.all(
+          rawWords.map((w) => localizeWord(w, userLang)),
+        );
 
-        const wordSentencePromises = topWords.map(async (w) => {
-          const q = w.reading.kanji || w.reading.kana;
-          const raw = await fetchSentences(q, userLang).catch(() => [] as JotobaSentence[]);
-          if (userLang === "English" || raw.length === 0) return raw;
-          const code = LANGUAGE_CODE_MAP[userLang] || "en";
-          const result = [...raw];
-          for (let i = 0; i < result.length; i++) {
-            const s = result[i];
-            const needsTranslation = (s.translation && s.eng && s.translation === s.eng) ||
-              (s.translation && !/[^\x20-\x7E\s]/.test(s.translation));
-            if (needsTranslation) {
-              const t = await translateText(s.translation, code);
-              if (t) result[i] = { ...result[i], translation: t };
-            }
-          }
-          return result;
-        });
-
-        const wordGlossPromises = topWords.map(async (w) => {
-          if (userLang === "English") return [] as string[];
-          const sense = getBestSense(w, userLang);
-          if (sense.language === userLang && sense.glosses.length > 0) return sense.glosses;
-          const engSense = w.senses.find(s => s.language === "English");
-          if (!engSense || engSense.glosses.length === 0) return [] as string[];
-          const tr = await translateText(engSense.glosses.join("; "), LANGUAGE_CODE_MAP[userLang] || "en");
-          return tr ? tr.split(/;\s*/) : [];
-        });
-
-        const kanjiMeaningPromises = topKanji.map((k) => {
-          if (userLang === "English") return Promise.resolve("");
-          return translateText(k.meanings.join(", "), LANGUAGE_CODE_MAP[userLang] || "en");
-        });
-
-        const [wordSentences, wordGlosses, kanjiMeanings] = await Promise.all([
-          Promise.all(wordSentencePromises),
-          Promise.all(wordGlossPromises),
-          Promise.all(kanjiMeaningPromises),
-        ]);
+        const wordSentences = await Promise.all(
+          words.slice(0, WORD_LIMIT).map(async (w) => {
+            const raw = await fetchSentences(
+              w.reading.kanji || w.reading.kana,
+              userLang,
+            ).catch(() => [] as TofuSentence[]);
+            return localizeSentences(raw, userLang);
+          }),
+        );
 
         if (token === searchToken.current) {
-          setResults({
-            words, kanji, translation,
-            wordSentences, wordGlosses,
-            kanjiMeanings: kanjiMeanings.filter((m): m is string => m !== null),
-          });
+          setResults({ words, kanji, translation, wordSentences });
         }
       } catch (error: unknown) {
         const isNetwork = error instanceof TypeError;
@@ -287,7 +258,6 @@ export default function Command() {
                   searchText={debouncedText}
                   onRequestAI={openAI}
                   initialSentences={results.wordSentences?.[idx]}
-                  initialTranslatedGlosses={results.wordGlosses?.[idx]}
                 />
               ))}
             </List.Section>
@@ -305,7 +275,6 @@ export default function Command() {
                   preferences={preferences}
                   lang={userLang}
                   onRequestAI={openAI}
-                  initialTranslatedMeaning={results.kanjiMeanings?.[idx]}
                 />
               ))}
             </List.Section>
@@ -315,4 +284,3 @@ export default function Command() {
     </List>
   );
 }
-

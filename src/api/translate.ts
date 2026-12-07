@@ -1,79 +1,34 @@
 import { fetch } from "../lib/api-shim";
 import { LANGUAGE_CODE_MAP } from "../types";
+import { TOFU_API_BASE } from "./tofu";
 
-const PA_ENDPOINT = "https://translate-pa.googleapis.com/v1/translateHtml";
-const PA_API_KEY = "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520";
-
-function escapeHtml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function decodeEntities(text: string): string {
-  return text
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/&quot;/g, "\"")
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-}
-
-async function translatePa(
+// All translation goes through the self-hosted Tofu API. The backend owns the
+// provider (Google) and its API key, caches results by (text, source, target),
+// and keeps the key out of the client.
+//
+// What still needs the client's help: the backend returns the user's language
+// only when the dictionary data has it (JMdict/Tatoeba), otherwise it falls back
+// to English without machine-translating. So the extension translates two things:
+//   - the search query itself (for the "Translation" card), and
+//   - English fallbacks for word glosses and example sentences (gap-fill).
+// Kanji meanings are already localised by KANJIDIC on the backend, so they are
+// never re-translated here.
+async function translate(
   text: string,
   source: string,
   target: string,
 ): Promise<string | null> {
-  const lines = text.split("\n");
-  const payload = lines.filter((line) => line.trim() !== "");
-  if (payload.length === 0) return text;
   try {
-    const res = await fetch(PA_ENDPOINT, {
+    const res = await fetch(`${TOFU_API_BASE}/translate`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json+protobuf",
-        "X-Goog-API-Key": PA_API_KEY,
-      },
-      body: JSON.stringify([
-        [payload.map(escapeHtml), source, target],
-        "te_lib",
-      ]),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, source, target }),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as any;
-    const out = data?.[0];
-    if (!Array.isArray(out)) return null;
-    const result = [...lines];
-    let p = 0;
-    for (let i = 0; i < lines.length; i++) {
-      if (lines[i].trim() !== "") {
-        if (typeof out[p] === "string") result[i] = decodeEntities(out[p]);
-        p++;
-      }
-    }
-    return result.join("\n");
-  } catch {
-    return null;
-  }
-}
-
-async function translateLegacy(
-  text: string,
-  source: string,
-  target: string,
-): Promise<string | null> {
-  try {
-    const res = await fetch(
-      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(text)}`,
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as any;
-    if (!data || !Array.isArray(data?.[0])) return null;
-    return data[0]
-      .map((segment: any) =>
-        Array.isArray(segment) && typeof segment[0] === "string" ? segment[0] : "",
-      )
-      .join("");
+    const data = (await res.json()) as { translation?: string };
+    return typeof data?.translation === "string" && data.translation.length > 0
+      ? data.translation
+      : null;
   } catch {
     return null;
   }
@@ -84,18 +39,19 @@ export async function translateViaGoogle(
   language: string,
 ): Promise<string | null> {
   const targetLang = LANGUAGE_CODE_MAP[language] || "en";
-  return (
-    (await translatePa(query, "ja", targetLang)) ??
-    (await translateLegacy(query, "ja", targetLang))
-  );
+  return translate(query, "ja", targetLang);
 }
 
-export async function translateText(
+/**
+ * Translate an English fallback (a word gloss or example sentence the dictionary
+ * only had in English) into the user's language. Returns null when the target is
+ * English (nothing to do) or the request fails, so callers keep the original.
+ */
+export async function translateToUser(
   text: string,
-  to: string,
+  language: string,
 ): Promise<string | null> {
-  return (
-    (await translatePa(text, "auto", to)) ??
-    (await translateLegacy(text, "en", to))
-  );
+  const targetLang = LANGUAGE_CODE_MAP[language] || "en";
+  if (targetLang === "en" || !text.trim()) return null;
+  return translate(text, "en", targetLang);
 }

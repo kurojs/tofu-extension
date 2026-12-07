@@ -19,13 +19,12 @@ export interface Preferences {
   addAudioNote: boolean;
 }
 
-export interface JotobaReading {
+export interface TofuReading {
   kana: string;
   kanji?: string;
-  furigana?: string;
 }
 
-export interface JotobaSense {
+export interface TofuSense {
   language: string;
   pos?: string;
   glosses: string[];
@@ -36,15 +35,15 @@ export interface PitchItem {
   high: boolean;
 }
 
-export interface JotobaWord {
-  reading: JotobaReading;
+export interface TofuWord {
+  reading: TofuReading;
   common: boolean;
   pitch?: PitchItem[];
-  senses: JotobaSense[];
+  senses: TofuSense[];
   url: string;
 }
 
-export interface JotobaKanji {
+export interface TofuKanji {
   literal: string;
   meanings: string[];
   onyomi?: string[];
@@ -56,28 +55,25 @@ export interface JotobaKanji {
   radical?: string;
 }
 
-export interface JotobaSentence {
+export interface TofuSentence {
   content: string;
   translation: string;
-  furigana?: string;
   eng?: string;
 }
 
 export interface SearchResults {
-  words: JotobaWord[];
-  kanji: JotobaKanji[];
+  words: TofuWord[];
+  kanji: TofuKanji[];
   translation: string | null;
-  wordSentences?: JotobaSentence[][];
-  wordGlosses?: string[][];
-  kanjiMeanings?: string[];
+  wordSentences?: TofuSentence[][];
 }
 
 export type Section = "word" | "kanji" | "translation";
 
 export const SECTION_DECKS: Record<Section, string> = {
-  word: "Takoba Words",
-  kanji: "Takoba Kanji",
-  translation: "Takoba Translation",
+  word: "Tofu Words",
+  kanji: "Tofu Kanji",
+  translation: "Tofu Translation",
 };
 
 export const LANGUAGE_CODE_MAP: Record<string, string> = {

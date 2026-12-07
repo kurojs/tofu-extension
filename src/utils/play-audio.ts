@@ -16,7 +16,7 @@ export async function playAudioBuffer(
 ): Promise<void> {
   const audioPath = join(
     environment.supportPath,
-    `takoba_audio_${Date.now()}.${ext}`,
+    `tofu_audio_${Date.now()}.${ext}`,
   );
   await writeFile(audioPath, audioData);
 

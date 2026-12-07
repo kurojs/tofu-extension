@@ -1,9 +1,9 @@
 {
-  "name": "takoba",
-  "version": "0.2.5",
-  "title": "Takoba",
-  "description": "Japanese dictionary, translator, and Anki integration — search Jotoba, translate sentences, add cards to Anki",
-  "icon": "icon.svg",
+  "name": "tofu",
+  "version": "0.3.0",
+  "title": "Tofu Extension",
+  "description": "A Vicinae and Raycast extension for Tofu — Japanese dictionary, translation, and Anki integration",
+  "icon": "icon.png",
   "author": "kuro",
   "license": "MIT",
   "categories": [
@@ -12,10 +12,10 @@
   ],
   "commands": [
     {
-      "name": "takoba",
-      "title": "Takoba",
+      "name": "tofu",
+      "title": "Tofu",
       "subtitle": "辞書 · 翻訳 · 単語帳",
-      "description": "Search Jotoba for words, kanji, and sentences; add to Anki; TTS with ElevenLabs",
+      "description": "Search words, kanji, and sentences via Tofu; add to Anki; TTS with ElevenLabs",
       "mode": "view",
       "preferences": [
         {
@@ -297,16 +297,10 @@
   ],
   "overrides": {
     "@types/react": "19.2.17",
-    "react": "19.2.7",
-    "kuroshiro-analyzer-kuromoji": {
-      "kuromoji": "npm:@sglkc/kuromoji@^1.1.0"
-    }
+    "react": "19.2.7"
   },
   "dependencies": {
-    "@sglkc/kuromoji": "^1.1.0",
     "@vicinae/api": "^0.8.2",
-    "kuroshiro": "^1.2.0",
-    "kuroshiro-analyzer-kuromoji": "^1.1.0",
     "undici": "^5.12.0"
   },
   "devDependencies": {
@@ -316,8 +310,8 @@
   },
   "scripts": {
     "build": "npm run build:vicinae",
-    "build:vicinae": "node scripts/copy-shim.js vicinae && node scripts/build-worker.js && vici build && node scripts/copy-dict.js",
-    "build:raycast": "node scripts/copy-shim.js raycast && node scripts/build-worker.js && ray build && node scripts/copy-dict.js",
+    "build:vicinae": "node scripts/copy-shim.js vicinae && vici build",
+    "build:raycast": "node scripts/copy-shim.js raycast && ray build",
     "dev": "vici develop"
   },
   "allowScripts": {

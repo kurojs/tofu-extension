@@ -43,13 +43,3 @@ export async function playElevenLabsAudio(
   const audioData = await ttsFetch(text, apiKey, voiceId, language);
   await playAudioBuffer(audioData);
 }
-
-export async function generateTTSBuffer(
-  text: string,
-  apiKey: string,
-  voiceId: string,
-  language?: string,
-): Promise<Buffer> {
-  if (!apiKey) throw new Error("ElevenLabs API key not configured");
-  return ttsFetch(text, apiKey, voiceId, language);
-}

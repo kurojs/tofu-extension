@@ -72,7 +72,7 @@ export default function AIExplainView({
         markdown={`<div style="height:100vh;display:flex;align-items:center;justify-content:center;text-align:center"><em>${t("aiLoading", lang)}…</em></div>`}
         actions={
           <ActionPanel>
-            <Action title="Back" icon={Icon.ArrowLeft} onAction={onBack} />
+            <Action title={t("back", lang)} icon={Icon.ArrowLeft} onAction={onBack} />
           </ActionPanel>
         }
       />
@@ -85,7 +85,7 @@ export default function AIExplainView({
         markdown={`<div style="height:100vh;display:flex;align-items:center;justify-content:center;text-align:center"><em>${t("aiExplainError", lang)}</em>\n\n<small>${error}</small></div>`}
         actions={
           <ActionPanel>
-            <Action title="Back" icon={Icon.ArrowLeft} onAction={onBack} />
+            <Action title={t("back", lang)} icon={Icon.ArrowLeft} onAction={onBack} />
           </ActionPanel>
         }
       />
@@ -97,7 +97,7 @@ export default function AIExplainView({
       markdown={response}
       actions={
         <ActionPanel>
-          <Action title="Back" icon={Icon.ArrowLeft} onAction={onBack} />
+          <Action title={t("back", lang)} icon={Icon.ArrowLeft} onAction={onBack} />
           {aiVoiceId && (
             <Action
               title={t("playAudio", lang)}
