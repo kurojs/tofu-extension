@@ -6,21 +6,17 @@
 <p><b>A Vicinae &amp; Raycast extension for Tofu — Japanese dictionary, translation, TTS, and Anki</b></p>
 
   <p>
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
-    <img src="https://img.shields.io/badge/Vicinae-Linux-informational" alt="Vicinae" />
-    <img src="https://img.shields.io/badge/Raycast-macOS%20%2F%20Windows-informational" alt="Raycast" />
+    <img src="https://img.shields.io/badge/license-MIT-c4b5fd.svg" alt="MIT License" />
+    <img src="https://img.shields.io/badge/Vicinae-Linux-1b5e20.svg" alt="Vicinae" />
+    <img src="https://img.shields.io/badge/Raycast-macOS%20%2F%20Windows-1b5e20.svg" alt="Raycast" />
   </p>
 </div>
 
 Search words, kanji, and sentences with **Tofu**. Translate on the fly. Add cards to Anki in one keystroke. Built for [Vicinae](https://github.com/vicinaehq/vicinae) (Linux) and [Raycast](https://raycast.com) (macOS / Windows).
 
-<p align="center">
-  <img src="https://i.imgur.com/OWDbl7S.png" width="600" alt="Tofu Extension running in Raycast" />
-</p>
-
 ## Features
 
-- **Word search** — definitions, readings, pitch accent, part of speech, and example sentences
+- **Word & sentence search** — definitions, readings, pitch accent, part of speech, and example sentences
 - **Kanji analysis** — stroke order, JLPT level, grade, frequency, and radical decomposition
 - **Translation** — instant Japanese → your language
 - **Furigana** — readings above translations
@@ -29,23 +25,19 @@ Search words, kanji, and sentences with **Tofu**. Translate on the fly. Add card
 - **Native word audio** — pronunciations for words (`⌘⇧P`); ElevenLabs reads AI explanations aloud
 - **Clipboard-aware** — auto-loads selected text on launch
 
-<details>
-<summary><b>Screenshots</b></summary>
-<br>
+## Screenshots
 
 | | |
-|---|---|
-| ![Word Search](https://i.imgur.com/mywPeg3.png) | ![Kanji & Stroke Order](https://i.imgur.com/49tjSXY.png) |
-| Word results with meanings, readings, and pitch accent | Stroke order, JLPT level, and radicals |
-| ![Translation](https://i.imgur.com/zSiHWWu.png) | ![AI Explanation](https://i.imgur.com/FpsZV0h.png) |
-| Instant translation with contextual furigana | Gemini explains words and kanji in your language |
+| :---: | :---: |
+| ![Words & Example Sentences](https://i.imgur.com/EvkInIF.png) | ![Kanji](https://i.imgur.com/iY5VbtW.png) |
+| **Words & Example Sentences** — readings, definitions, and usage examples | **Kanji** — stroke order, JLPT level, and radical breakdown |
+| ![Translate](https://i.imgur.com/LLR3SA2.png) | ![AI Explanation](https://i.imgur.com/PiXpSnh.png) |
+| **Translate** — instant Japanese translation with contextual furigana | **AI Explanation** — Gemini-powered word and grammar breakdowns |
 
-| | | |
-|---|---|---|
-| ![Settings 1](https://i.imgur.com/spL4qJ0.png) | ![Settings 2](https://i.imgur.com/e7jogMu.png) | ![Settings 3](https://i.imgur.com/qXxmvBU.png) |
-| General & Anki | TTS & Translation | AI & advanced |
-
-</details>
+<p align="center">
+  <img src="https://i.imgur.com/zL0ShIk.png" alt="Anki Card" width="380" /><br />
+  <sub><b>Anki Card</b> — flashcard automatically generated from the extension</sub>
+</p>
 
 ## How it works
 
