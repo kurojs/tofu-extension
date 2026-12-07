@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/icon.png" alt="Tofu Extension icon" width="128" />
-
 <h1> Tofu Extension </h1>
+
+<img src="assets/icon.png" alt="Tofu Extension icon" width="128" />
 <p><b>A Vicinae &amp; Raycast extension for Tofu — Japanese dictionary, translation, TTS, and Anki</b></p>
 
   <p>
