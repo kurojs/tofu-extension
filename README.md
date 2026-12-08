@@ -74,10 +74,38 @@ The extension registers itself on first run — `Ctrl+C` once it loads, it stays
 | Audio on Anki Cards | `false` | Add word audio to cards when available |
 | ElevenLabs API Key | — | Reads AI explanations aloud |
 | Gemini API Key | — | Required for AI explanations |
-| AI Model | `gemini-2.5-flash` | 15 models available |
+| AI Model | `gemini-flash-latest` | 19 models available (see below) |
 | AI Response Language | English | Language for AI explanations (21 supported) |
 | Auto-load Selected Text | `false` | Load clipboard selection on launch |
 | Show Furigana | `false` | Furigana above translations |
+
+### Supported AI models
+
+The model dropdown supports the full Gemini lineup:
+
+| Model | Identifier |
+|---|---|
+| Flash (Latest) | `gemini-flash-latest` |
+| Flash-Lite (Latest) | `gemini-flash-lite-latest` |
+| Pro (Latest) | `gemini-pro-latest` |
+| Gemini 4 Argon | `gemini-4-argon` |
+| Gemini 4 Carbon | `gemini-4-carbon` |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen` |
+| Gemini 3.8 Flash | `gemini-3.8-flash` |
+| Gemini 3.6 Flash | `gemini-3.6-flash` |
+| Gemini Omni 1.2 Flash | `gemini-omni-1.2-flash` |
+| Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` |
+| Gemini 3.1 Pro Preview | `gemini-3.1-pro-preview` |
+| Gemini 3.1 Flash-Lite | `gemini-3.1-flash-lite` |
+| Gemini 3.1 Pro Custom Tools | `gemini-3.1-pro-preview-customtools` |
+| Gemini 3 Flash Preview | `gemini-3-flash-preview` |
+| Gemini 2.5 Flash-Lite | `gemini-2.5-flash-lite` |
+| Gemma 4 31B | `gemma-4-31b-it` |
+| Gemma 4 26B A4B | `gemma-4-26b-a4b-it` |
+| Deep Research Preview (Apr 2026) | `deep-research-preview-04-2026` |
+| Deep Research Max Preview (Apr 2026) | `deep-research-max-preview-04-2026` |
+
+Any other Gemini model identifier also works through the Tofu API, which validates the format and forwards it to Google unchanged.
 
 ## Usage
 

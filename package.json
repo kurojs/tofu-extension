@@ -102,23 +102,47 @@
           "description": "Gemini model to use for AI explanations",
           "type": "dropdown",
           "required": false,
-          "default": "gemini-2.5-flash",
+          "default": "gemini-flash-latest",
           "data": [
             {
-              "title": "Gemini 2.5 Flash",
-              "value": "gemini-2.5-flash"
+              "title": "Flash (Latest)",
+              "value": "gemini-flash-latest"
             },
             {
-              "title": "Gemini 2.5 Pro",
-              "value": "gemini-2.5-pro"
+              "title": "Flash-Lite (Latest)",
+              "value": "gemini-flash-lite-latest"
             },
             {
-              "title": "Gemini 2.5 Flash-Lite",
-              "value": "gemini-2.5-flash-lite"
+              "title": "Pro (Latest)",
+              "value": "gemini-pro-latest"
             },
             {
-              "title": "Gemini 2.5 Flash-Lite Preview (Sep 2025)",
-              "value": "gemini-2.5-flash-lite-preview-09-2025"
+              "title": "Gemini 4 Argon",
+              "value": "gemini-4-argon"
+            },
+            {
+              "title": "Gemini 4 Carbon",
+              "value": "gemini-4-carbon"
+            },
+            {
+              "title": "Gemini 4 Hydrogen",
+              "value": "gemini-4-hydrogen"
+            },
+            {
+              "title": "Gemini 3.8 Flash",
+              "value": "gemini-3.8-flash"
+            },
+            {
+              "title": "Gemini 3.6 Flash",
+              "value": "gemini-3.6-flash"
+            },
+            {
+              "title": "Gemini Omni 1.2 Flash",
+              "value": "gemini-omni-1.2-flash"
+            },
+            {
+              "title": "Gemini 3.5 Flash-Lite",
+              "value": "gemini-3.5-flash-lite"
             },
             {
               "title": "Gemini 3.1 Pro Preview",
@@ -129,40 +153,32 @@
               "value": "gemini-3.1-flash-lite"
             },
             {
-              "title": "Gemini 3.5 Flash",
-              "value": "gemini-3.5-flash"
-            },
-            {
               "title": "Gemini 3.1 Pro Custom Tools",
               "value": "gemini-3.1-pro-preview-customtools"
-            },
-            {
-              "title": "Gemini 3 Pro Preview",
-              "value": "gemini-3-pro-preview"
             },
             {
               "title": "Gemini 3 Flash Preview",
               "value": "gemini-3-flash-preview"
             },
             {
-              "title": "Gemma 3 27B",
-              "value": "gemma-3-27b-it"
+              "title": "Gemini 2.5 Flash-Lite",
+              "value": "gemini-2.5-flash-lite"
             },
             {
-              "title": "Gemma 3 12B",
-              "value": "gemma-3-12b-it"
+              "title": "Gemma 4 31B",
+              "value": "gemma-4-31b-it"
             },
             {
-              "title": "Gemma 3 4B",
-              "value": "gemma-3-4b-it"
+              "title": "Gemma 4 26B A4B",
+              "value": "gemma-4-26b-a4b-it"
             },
             {
-              "title": "Gemma 3 1B",
-              "value": "gemma-3-1b-it"
+              "title": "Deep Research Preview (Apr 2026)",
+              "value": "deep-research-preview-04-2026"
             },
             {
-              "title": "Deep Research Pro Preview",
-              "value": "deep-research-pro-preview-12-2025"
+              "title": "Deep Research Max Preview (Apr 2026)",
+              "value": "deep-research-max-preview-04-2026"
             }
           ]
         },
