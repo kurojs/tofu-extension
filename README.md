@@ -48,7 +48,7 @@ Search, translation, furigana and stroke-order images are handled by the **Tofu 
 **Vicinae** (Linux)
 
 ```bash
-yay -S vicinae-takoba
+yay -S tofu-extension
 ```
 
 <sup>or build from source — see [Development](#development)</sup>
