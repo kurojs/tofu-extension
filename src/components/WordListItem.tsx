@@ -120,7 +120,7 @@ export default function WordListItem({
           <ActionPanel.Section title={t("copy", lang)}>
             <Action
               title={t("copyWord", lang)}
-              icon={Icon.Clipboard}
+              icon={Icon.CopyClipboard}
               shortcut={{ modifiers: ["cmd"], key: "c" }}
               onAction={async () => {
                 await Clipboard.copy(title);
@@ -132,7 +132,7 @@ export default function WordListItem({
             />
             <Action
               title={t("copyDefinition", lang)}
-              icon={Icon.Clipboard}
+              icon={Icon.CopyClipboard}
               shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
               onAction={async () => {
                 await Clipboard.copy(sense.glosses.join("; "));

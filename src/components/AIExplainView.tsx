@@ -126,7 +126,7 @@ export default function AIExplainView({
           )}
           <Action
             title={t("copyResponse", lang)}
-            icon={Icon.Clipboard}
+            icon={Icon.CopyClipboard}
             shortcut={{ modifiers: ["cmd"], key: "c" }}
             onAction={async () => {
               await Clipboard.copy(response);

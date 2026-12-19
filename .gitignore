@@ -6,7 +6,8 @@ dist/
 
 # OpenCode AI
 .atl/
-# Raycast generated
+# Raycast / Vicinae generated
 raycast-env.d.ts
+vicinae-env.d.ts
 # Engram memory config
 .engram/

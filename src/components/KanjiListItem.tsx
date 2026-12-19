@@ -95,7 +95,7 @@ export default function KanjiListItem({
           <ActionPanel.Section title={t("copy", lang)}>
             <Action
               title={t("copyKanji", lang)}
-              icon={Icon.Clipboard}
+              icon={Icon.CopyClipboard}
               shortcut={{ modifiers: ["cmd"], key: "c" }}
               onAction={async () => {
                 await Clipboard.copy(kanji.literal);
@@ -107,7 +107,7 @@ export default function KanjiListItem({
             />
             <Action
               title={t("copyMeanings", lang)}
-              icon={Icon.Clipboard}
+              icon={Icon.CopyClipboard}
               shortcut={{ modifiers: ["cmd", "shift"], key: "c" }}
               onAction={async () => {
                 await Clipboard.copy(kanjiMeanings);

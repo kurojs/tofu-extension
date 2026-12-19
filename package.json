@@ -1,6 +1,6 @@
 {
   "name": "tofu",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "title": "Tofu Extension",
   "description": "A Vicinae and Raycast extension for Tofu — Japanese dictionary, translation, and Anki integration",
   "icon": "icon.png",
@@ -8,7 +8,7 @@
   "license": "MIT",
   "categories": [
     "Productivity",
-    "Education"
+    "Other"
   ],
   "commands": [
     {
@@ -83,6 +83,7 @@
         {
           "name": "autoLoadText",
           "title": "Auto-load selected text",
+          "label": "Auto-load selected text",
           "description": "Automatically load selected text from clipboard",
           "type": "checkbox",
           "required": false,
@@ -295,6 +296,7 @@
         {
           "name": "showFurigana",
           "title": "Show Furigana",
+          "label": "Show Furigana",
           "description": "Add furigana readings above translations",
           "type": "checkbox",
           "required": false,
@@ -303,6 +305,7 @@
         {
           "name": "addAudioNote",
           "title": "Audio Note on Cards",
+          "label": "Audio Note on Cards",
           "description": "Add JapanesePod101 audio to word cards — for words that have audio available",
           "type": "checkbox",
           "required": false,
@@ -316,7 +319,7 @@
     "react": "19.2.7"
   },
   "dependencies": {
-    "@vicinae/api": "^0.8.2",
+    "@vicinae/api": "^0.31.2",
     "undici": "^5.12.0"
   },
   "devDependencies": {
