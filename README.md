@@ -7,12 +7,12 @@
 
   <p>
     <img src="https://img.shields.io/badge/license-MIT-c4b5fd.svg" alt="MIT License" />
-    <img src="https://img.shields.io/badge/Vicinae-Linux-1b5e20.svg" alt="Vicinae" />
+    <img src="https://img.shields.io/badge/Vicinae-Linux%20%2F%20Windows-1b5e20.svg" alt="Vicinae" />
     <img src="https://img.shields.io/badge/Raycast-macOS%20%2F%20Windows-1b5e20.svg" alt="Raycast" />
   </p>
 </div>
 
-Search words, kanji, and sentences with **Tofu**. Translate on the fly. Add cards to Anki in one keystroke. Built for [Vicinae](https://github.com/vicinaehq/vicinae) (Linux) and [Raycast](https://raycast.com) (macOS / Windows).
+Search words, kanji, and sentences with **Tofu**. Translate on the fly. Add cards to Anki in one keystroke. Built for [Vicinae](https://github.com/vicinaehq/vicinae) (Linux / Windows) and [Raycast](https://raycast.com) (macOS / Windows).
 
 ## Features
 
@@ -45,13 +45,26 @@ Search, translation, furigana and stroke-order images are handled by the **Tofu 
 
 ## Installation
 
-**Vicinae** (Linux)
+**Vicinae** (Linux / Windows)
+
+On Linux:
 
 ```bash
 yay -S tofu-extension
 ```
 
-<sup>or build from source — see [Development](#development)</sup>
+On Windows, install [Vicinae](https://github.com/vicinaehq/vicinae/releases) (v0.29.0+), then build the extension locally:
+
+```bash
+git clone https://github.com/kurojs/tofu-extension.git
+cd tofu-extension
+npm install
+npm run build
+```
+
+The build installs the extension to `%LOCALAPPDATA%\vicinae\data\extensions\tofu`. Restart Vicinae to load it.
+
+<sup>or build from source on Linux too — see [Development](#development)</sup>
 
 **Raycast** (macOS / Windows)
 
@@ -127,7 +140,7 @@ Search a word, kanji, or phrase — results are grouped as Translation → Words
 | [Anki](https://apps.ankiweb.net) + [AnkiConnect](https://foosoft.net/projects/anki-connect/) | Anki export | Plugin code `2055492159` |
 | [ElevenLabs](https://elevenlabs.io) API key | AI explanation audio | Free tier available |
 | [Gemini](https://aistudio.google.com/) API key | AI explanations | Free tier available |
-| `ffplay` (ffmpeg) or `mpv` | Audio playback on Linux | |
+| `ffplay` (ffmpeg) or `mpv` | Audio playback on Linux | Not needed on Windows (uses built-in playback) |
 
 ## Development
 
@@ -135,8 +148,9 @@ Search a word, kanji, or phrase — results are grouped as Translation → Words
 git clone https://github.com/kurojs/tofu-extension.git
 cd tofu-extension
 npm install
-npm run build          # Vicinae → ~/.local/share/vicinae/extensions/tofu/
+npm run build          # Vicinae → ~/.local/share/vicinae/extensions/tofu/ (Linux) or %LOCALAPPDATA%\vicinae\data\extensions\tofu\ (Windows)
 npm run build:raycast  # Raycast → npx ray develop
+npm run dev            # Vicinae dev session
 ```
 
 ## Troubleshooting
@@ -146,6 +160,7 @@ npm run build:raycast  # Raycast → npx ray develop
 | Anki: "Not connected" | Ensure Anki is running with AnkiConnect installed |
 | No audio (Linux) | `sudo pacman -S ffmpeg` or `mpv` |
 | Extension missing (Vicinae) | Run `vicinae server` |
+| Extension missing (Vicinae on Windows) | Run `npm run build`, then restart Vicinae |
 
 ## License
 
